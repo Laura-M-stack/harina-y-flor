@@ -9,7 +9,10 @@ Demo: https://laura-m-stack.github.io/harina-y-flor/
 - **Qué sale hoy:** tabla semanal de horneado. Marca el día actual según la hora de Buenos Aires (no la del navegador) y el estado "abierto ahora" se actualiza solo.
 - **Armá tu torta:** configurador con precio en vivo, fecha mínima de 2 días de anticipación, lunes cerrados, horarios de retiro según el día, validación con mensajes accesibles y botón para copiar el pedido.
 - **Accesibilidad:** contraste AA, foco visible, navegación con teclado, `prefers-reduced-motion`, objetivos táctiles de 44 px.
-- **Lógica pura y testeada:** `src/lib/horno.ts` y `src/lib/torta.ts` no dependen del DOM (39 tests).
+- **Fotos reales con respaldo:** hero, carta (una miniatura por producto), tortas e historia usan fotos de Unsplash cargadas desde su CDN. Si una no carga, se muestra la ilustración original (`src/components/Foto.astro`). Las fotos son de referencia y pueden diferir de los productos reales; en un negocio real se reemplazan por fotos propias editando `src/lib/fotos.ts`.
+- **Lógica pura y testeada:** `src/lib/horno.ts`, `src/lib/torta.ts` y `src/lib/fotos.ts` no dependen del DOM (44 tests).
+
+Fotos: [Unsplash](https://unsplash.com).
 
 Es una demo: no se toman pedidos reales ni se envía nada a ningún servidor.
 
@@ -29,6 +32,7 @@ src/
   data/site.ts       datos del negocio y carta
   lib/horno.ts       horarios, zona horaria, estado abierto/cerrado
   lib/torta.ts       precios, fechas y validación del encargo
+  lib/fotos.ts       IDs de fotos y armado de URLs
   components/        secciones de la página
   styles/global.css  tokens y estilos
 ```

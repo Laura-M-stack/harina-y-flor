@@ -1,5 +1,6 @@
 ---
 import Ilu from './Ilu.astro';
+import Foto from './Foto.astro';
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title">
@@ -17,7 +18,9 @@ import Ilu from './Ilu.astro';
       <p class="estado" data-estado aria-live="polite">Martes a sábado de 08:00 a 19:00, domingos de 08:00 a 14:00.</p>
     </div>
     <div class="hero__art">
-      <Ilu nombre="escena" class="hero__ilu" />
+      <Foto id="hero" w={520} h={620} class="hero__foto" eager alt="Panes recién horneados sobre una mesa con flores y hojas">
+        <Ilu nombre="escena" class="hero__ilu" />
+      </Foto>
     </div>
   </div>
 </section>

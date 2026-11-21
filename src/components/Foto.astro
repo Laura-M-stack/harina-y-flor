@@ -1,0 +1,57 @@
+---
+import { srcsetFoto, urlFoto, type FotoId } from '../lib/fotos';
+
+interface Props {
+  id: FotoId;
+  alt: string;
+  w: number;
+  h: number;
+  class?: string;
+  eager?: boolean;
+}
+
+const { id, alt, w, h, class: clase = '', eager = false } = Astro.props;
+const src = urlFoto(id, w, h);
+const srcset = srcsetFoto(id, w, h);
+const tieneRespaldo = Astro.slots.has('default');
+---
+
+<div class:list={['foto', clase]} data-foto style={`aspect-ratio:${w} / ${h}`}>
+  {
+    src && (
+      <img
+        src={src}
+        srcset={srcset ?? undefined}
+        alt={alt}
+        width={w}
+        height={h}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        referrerpolicy="no-referrer"
+      />
+    )
+  }
+  {
+    tieneRespaldo && (
+      <div class="foto__respaldo" data-respaldo hidden>
+        <slot />
+      </div>
+    )
+  }
+</div>
+
+<script>
+  function activar(el: HTMLElement) {
+    const img = el.querySelector<HTMLImageElement>('img');
+    const respaldo = el.querySelector<HTMLElement>('[data-respaldo]');
+    if (!img) return;
+    const fallar = () => {
+      img.hidden = true;
+      if (respaldo) respaldo.hidden = false;
+      el.dataset.fallo = 'true';
+    };
+    img.addEventListener('error', fallar, { once: true });
+    if (img.complete && img.naturalWidth === 0) fallar();
+  }
+  document.querySelectorAll<HTMLElement>('[data-foto]').forEach(activar);
+</script>

@@ -1,6 +1,8 @@
 ---
 import { CATEGORIAS, PRODUCTOS } from '../data/site';
 import { pesos } from '../lib/torta';
+import Foto from './Foto.astro';
+import type { FotoId } from '../lib/fotos';
 ---
 
 <section class="section" id="carta" aria-labelledby="carta-title">
@@ -17,12 +19,15 @@ import { pesos } from '../lib/torta';
               {
                 PRODUCTOS.filter((p) => p.categoria === c.id).map((p) => (
                   <li class="item">
+                    <Foto id={p.id as FotoId} w={72} h={72} class="item__foto" alt="" />
+                    <div class="item__texto">
                     <div class="item__head">
                       <span class="item__nombre">{p.nombre}</span>
                       <span class="item__puntos" aria-hidden="true" />
                       <span class="item__precio">{pesos(p.precio)}</span>
                     </div>
                     <p class="item__desc">{p.descripcion}</p>
+                    </div>
                   </li>
                 ))
               }

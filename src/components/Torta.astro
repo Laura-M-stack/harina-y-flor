@@ -1,5 +1,6 @@
 ---
 import Ilu from './Ilu.astro';
+import Foto from './Foto.astro';
 import { DECORACIONES, MAX_TEXTO, PORCIONES, RELLENOS, SABORES, ANTICIPACION_DIAS } from '../lib/torta';
 ---
 
@@ -12,7 +13,9 @@ import { DECORACIONES, MAX_TEXTO, PORCIONES, RELLENOS, SABORES, ANTICIPACION_DIA
         <p>
           Elegí tamaño, sabor y decoración, y fijá el día de retiro. Necesitamos {ANTICIPACION_DIAS} días de anticipación y los lunes no abrimos. El precio se calcula mientras elegís.
         </p>
-        <Ilu nombre="torta" class="tortas__ilu" />
+        <Foto id="torta" w={360} h={440} class="tortas__foto" alt="Torta de varios pisos decorada">
+          <Ilu nombre="torta" class="tortas__ilu" />
+        </Foto>
       </div>
 
       <form class="form" id="torta-form" novalidate>
