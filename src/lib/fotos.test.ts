@@ -1,33 +1,39 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PRODUCTOS } from '../data/site';
 import { FOTOS, srcsetFoto, urlFoto } from './fotos';
+
+const publico = new URL('../../public/', import.meta.url);
+const enPublico = (url: string) => new URL(url.replace(/^\/(harina-y-flor\/)?/, ''), publico);
 
 describe('fotos', () => {
   it('cada producto de la carta tiene foto', () => {
     for (const p of PRODUCTOS) expect(FOTOS).toHaveProperty(p.id);
   });
 
-  it('arma la URL con el recorte pedido', () => {
-    const u = urlFoto('hero', 800, 900)!;
-    expect(u.startsWith('https://images.unsplash.com/photo-')).toBe(true);
-    expect(u).toContain('w=800&h=900&fit=crop');
+  it('las fotos se sirven desde el repo, no desde un CDN', () => {
+    const u = urlFoto('hero', 520, 620)!;
+    expect(u).not.toMatch(/^https?:/);
+    expect(u.endsWith('fotos/hero-520x620.webp')).toBe(true);
   });
 
-  it('redondea y evita tamaños inválidos', () => {
-    expect(urlFoto('hero', 0, -5)).toContain('w=1&h=1');
-    expect(urlFoto('hero', 99.6, 50.2)).toContain('w=100&h=50');
+  it('cada foto existe en 1x y 2x', () => {
+    const faltan = Object.entries(FOTOS).flatMap(([id, [w, h]]) =>
+      [urlFoto(id, w, h)!, urlFoto(id, w, h, 2)!].filter((u) => !existsSync(enPublico(u))),
+    );
+    expect(faltan).toEqual([]);
   });
 
-  it('devuelve null para ids desconocidos, incluso heredados de Object', () => {
+  it('devuelve null para ids desconocidos (incluso heredados de Object) o tamaños no generados', () => {
     expect(urlFoto('no-existe', 10, 10)).toBeNull();
     expect(urlFoto('toString', 10, 10)).toBeNull();
+    expect(urlFoto('hero', 800, 900)).toBeNull();
     expect(srcsetFoto('no-existe', 10, 10)).toBeNull();
   });
 
   it('srcset incluye 1x y 2x', () => {
-    const s = srcsetFoto('torta', 300, 300)!;
-    expect(s).toContain('w=300&h=300');
-    expect(s).toContain('w=600&h=600');
-    expect(s).toMatch(/ 1x, .* 2x$/);
+    const s = srcsetFoto('torta', 360, 440)!;
+    expect(s).toContain('torta-360x440.webp 1x');
+    expect(s).toMatch(/torta-360x440@2x\.webp 2x$/);
   });
 });
