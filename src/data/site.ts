@@ -4,7 +4,7 @@ export const site = {
   direccion: 'Calle de los Aromos 450, Buenos Aires',
   telefono: '+54 11 5555-0123',
   instagram: '@harinayflor.demo',
-  repo: 'https://github.com/Laura-M-stack/harina-y-flor',
+  sitio: 'https://laura-moyano-web.pages.dev/?utm_source=demo&utm_medium=pie&utm_campaign=harina-y-flor',
 };
 
 export type Categoria = 'panes' | 'dulces' | 'salados';
