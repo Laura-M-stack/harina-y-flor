@@ -21,7 +21,7 @@ export type Producto = {
 
 export const PRODUCTOS: Producto[] = [
   { id: 'masa-madre', nombre: 'Pan de masa madre', descripcion: 'Fermentación de 24 horas, corteza fina y miga abierta.', precio: 4800, categoria: 'panes', dias: [2, 3, 4, 5, 6] },
-  { id: 'focaccia', nombre: 'Focaccia de romero', descripcion: 'Con aceite de oliva y sal gruesa. Solo fin de semana largo de horno.', precio: 5200, categoria: 'panes', dias: [5, 6] },
+  { id: 'focaccia', nombre: 'Focaccia de romero', descripcion: 'Con aceite de oliva y sal gruesa. Solo viernes y sábado.', precio: 5200, categoria: 'panes', dias: [5, 6] },
   { id: 'centeno', nombre: 'Pan de centeno y semillas', descripcion: 'Denso, con girasol, lino y sésamo.', precio: 5400, categoria: 'panes', dias: [3, 6] },
   { id: 'medialunas', nombre: 'Medialunas de manteca', descripcion: 'Laminadas a mano, con almíbar liviano. Se venden por unidad.', precio: 1100, categoria: 'dulces', dias: [0, 2, 3, 4, 5, 6] },
   { id: 'budin', nombre: 'Budín de limón y amapola', descripcion: 'Húmedo, con glaseado fino de limón.', precio: 4200, categoria: 'dulces', dias: [4, 5, 6, 0] },
